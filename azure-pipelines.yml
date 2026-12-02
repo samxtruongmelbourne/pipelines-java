@@ -23,6 +23,18 @@ stages:
         echo "Running unit tests..."
       displayName: 'Run unit tests'
 
+- stage: Test
+  displayName: 'Test Stage'
+  dependsOn: Build
+  isSkippable: false
+  jobs:
+  - job: TestJob
+    displayName: 'Test Job'
+    steps:
+    - script: |
+        echo "Running unit tests..."
+      displayName: 'Run unit tests'
+
 steps:
 - task: Maven@3
   inputs:
