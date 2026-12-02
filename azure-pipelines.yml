@@ -21,10 +21,16 @@ steps:
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
     goals: 'package'
 - script: |
-    echo "===== SUREFIRE REPORTS ====="
+    echo "====== JAVA ======"
+    java -version
+
+    echo "====== TEST FILES ======"
     find target/surefire-reports -type f
 
-    echo ""
-    echo "===== DUMPSTREAM ====="
+    echo "====== DUMPSTREAM ======"
     cat target/surefire-reports/*.dumpstream || true
-  displayName: "Show Surefire Failure"
+
+    echo "====== SUREFIRE TXT ======"
+    cat target/surefire-reports/*.txt || true
+  displayName: Diagnose Maven Failure
+  condition: always()
