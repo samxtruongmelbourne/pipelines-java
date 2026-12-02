@@ -34,33 +34,32 @@ stages:
     - script: |
         echo "Running unit tests..."
       displayName: 'Run unit tests'
-
-steps:
-- task: Maven@3
-  inputs:
-    mavenPomFile: 'pom.xml'
-    mavenOptions: '-Xmx3072m'
-    javaHomeOption: 'JDKVersion'
-    jdkVersionOption: '17'
-    jdkArchitectureOption: 'x64'
-    publishJUnitResults: true
-    testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
-- script: |
-    echo "====== JAVA ======"
-    java -version
-
-    echo "====== TEST FILES ======"
-    find target/surefire-reports -type f
-
-    echo "====== DUMPSTREAM ======"
-    cat target/surefire-reports/*.dumpstream || true
-
-    echo "====== SUREFIRE TXT ======"
-    cat target/surefire-reports/*.txt || true
-  displayName: Diagnose Maven Failure
-  condition: always()
-- task: PublishCodeCoverageResults@2
-  inputs:
-    summaryFileLocation: "$(System.DefaultWorkingDirectory)/**/site/jacoco/jacoco.xml" # Path to summary files
-    failIfCoverageEmpty: true # Fail if code coverage results are missing
+      
+    - task: Maven@3
+      inputs:
+        mavenPomFile: 'pom.xml'
+        mavenOptions: '-Xmx3072m'
+        javaHomeOption: 'JDKVersion'
+        jdkVersionOption: '17'
+        jdkArchitectureOption: 'x64'
+        publishJUnitResults: true
+        testResultsFiles: '**/surefire-reports/TEST-*.xml'
+        goals: 'package'
+    - script: |
+        echo "====== JAVA ======"
+        java -version
+    
+        echo "====== TEST FILES ======"
+        find target/surefire-reports -type f
+    
+        echo "====== DUMPSTREAM ======"
+        cat target/surefire-reports/*.dumpstream || true
+    
+        echo "====== SUREFIRE TXT ======"
+        cat target/surefire-reports/*.txt || true
+      displayName: Diagnose Maven Failure
+      condition: always()
+    - task: PublishCodeCoverageResults@2
+      inputs:
+        summaryFileLocation: "$(System.DefaultWorkingDirectory)/**/site/jacoco/jacoco.xml" # Path to summary files
+        failIfCoverageEmpty: true # Fail if code coverage results are missing
